@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="creditCard" class="com.revature.payment.CreditCard"/>
+
+    <bean id="payPal" class="com.revature.payment.PayPal"/>
+    
+    <bean id="creditCardPayment" class="com.revature.payment.PaymentProcessor">
+        <constructor-arg ref="creditCard"/>
+    </bean>
+
+    <bean id="payPalPayment" class="com.revature.payment.PaymentProcessor">
+        <property name="payment" ref="payPal"/>
+    </bean>
+
+</beans>
